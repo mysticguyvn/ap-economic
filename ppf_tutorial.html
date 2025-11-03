@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm hiểu về Đường giới hạn khả năng sản xuất (PPF)</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0 auto;
+            max-width: 900px;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            background-color: #ecf0f1;
+            padding: 10px;
+            border-left: 5px solid #3498db;
+        }
+        section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid #bdc3c7;
+            border-radius: 5px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 20px auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 5px;
+        }
+        strong {
+            color: #e67e22;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        td, th {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        input[type="number"] {
+            width: 80px;
+            padding: 5px;
+        }
+        .quiz-container {
+            background-color: #f9f9f9;
+            padding: 20px;
+        }
+        .quiz-question {
+            margin-bottom: 15px;
+        }
+        .quiz-answers label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        #quiz-result {
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tìm hiểu về Đường giới hạn khả năng sản xuất (PPF)</h1>
+
+    <section id="intro">
+        <h2>1. 🏠 Trang chủ / Giới thiệu</h2>
+        <h3>PPF là gì? (Và Tại sao bạn nên quan tâm?)</h3>
+        <p><strong>Đường giới hạn khả năng sản xuất</strong> (Production Possibilities Frontier - PPF) là một mô hình kinh tế cơ bản dùng để minh họa các khái niệm cốt lõi như <strong>sự khan hiếm</strong>, <strong>sự đánh đổi</strong>, và <strong>chi phí cơ hội</strong>.</p>
+        <p>Nó cho thấy tất cả các kết hợp tối đa của hai loại hàng hóa mà một nền kinh tế có thể sản xuất với nguồn lực và công nghệ hiện có.</p>
+        <canvas id="generalPpfChart" width="400" height="250"></canvas>
+        <script>
+            const generalCtx = document.getElementById('generalPpfChart').getContext('2d');
+            const generalPpfData = [];
+            for (let i = 0; i <= 100; i++) {
+                generalPpfData.push({ x: i, y: 100 * Math.sqrt(1 - (i/100)**2) });
+            }
+            new Chart(generalCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PPF Tổng quan',
+                        data: generalPpfData,
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        showLine: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Hàng hóa B' }},
+                        y: { title: { display: true, text: 'Hàng hóa A' }}
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        </script>
+    </section>
+
+    <section id="structure">
+        <h2>2. 🏗️ Cấu tạo của Biểu đồ PPF</h2>
+        <p>Để "đọc" được biểu đồ PPF, chúng ta cần dựa trên một vài giả định cơ bản:</p>
+        <ul>
+            <li>Một nền kinh tế chỉ sản xuất <strong>hai loại hàng hóa</strong> (ví dụ: Lương thực và Máy móc).</li>
+            <li>Nguồn lực (lao động, vốn, đất đai) là <strong>cố định</strong>.</li>
+            <li>Công nghệ là <strong>cố định</strong>.</li>
+            <li>Nguồn lực được sử dụng <strong>đầy đủ và hiệu quả</strong>.</li>
+        </ul>
+        <h3>Các thành phần chính:</h3>
+        <ul>
+            <li><strong>Trục tung (Y):</strong> Đại diện cho Hàng hóa A (ví dụ: Máy móc).</li>
+            <li><strong>Trục hoành (X):</strong> Đại diện cho Hàng hóa B (ví dụ: Lương thực).</li>
+            <li><strong>Đường cong PPF:</strong> Đại diện cho tất cả các kết hợp sản xuất <strong>tối đa</strong> và <strong>hiệu quả</strong>.</li>
+        </ul>
+    </section>
+
+    <section id="points">
+        <h2>3. 🎯 Giải thích các điểm trên Biểu đồ</h2>
+        <canvas id="pointsPpfChart" width="400" height="250"></canvas>
+        <script>
+            const pointsCtx = document.getElementById('pointsPpfChart').getContext('2d');
+            const pointsPpfData = [];
+            for (let i = 0; i <= 100; i++) {
+                pointsPpfData.push({ x: i, y: 100 * Math.sqrt(1 - (i/100)**2) });
+            }
+            new Chart(pointsCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PPF',
+                        data: pointsPpfData,
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        showLine: true,
+                        tension: 0.4
+                    }, {
+                        label: 'Hiệu quả (A)',
+                        data: [{x: 60, y: 80}],
+                        borderColor: 'green',
+                        backgroundColor: 'green'
+                    }, {
+                        label: 'Không hiệu quả (B)',
+                        data: [{x: 40, y: 50}],
+                        borderColor: 'orange',
+                        backgroundColor: 'orange'
+                    }, {
+                        label: 'Không thể (C)',
+                        data: [{x: 80, y: 90}],
+                        borderColor: 'red',
+                        backgroundColor: 'red'
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Hàng hóa B' }},
+                        y: { title: { display: true, text: 'Hàng hóa A' }}
+                    }
+                }
+            });
+        </script>
+        <h3>Điểm nằm trên đường cong (Hiệu quả)</h3>
+        <p><strong>Ý nghĩa:</strong> Nền kinh tế đang sử dụng 100% nguồn lực một cách tối ưu. Tại bất kỳ điểm nào trên đường này, không thể sản xuất thêm một mặt hàng mà không phải giảm sản lượng mặt hàng kia.</p>
+
+        <h3>Điểm nằm bên trong đường cong (Không hiệu quả)</h3>
+        <p><strong>Ý nghĩa:</strong> Có sự lãng phí nguồn lực. Ví dụ như thất nghiệp, nhà máy không hoạt động hết công suất. Tại đây, có thể tăng sản lượng của cả hai mặt hàng.</p>
+
+        <h3>Điểm nằm bên ngoài đường cong (Không thể đạt được)</h3>
+        <p><strong>Ý nghĩa:</strong> Đây là những kết hợp sản xuất không thể đạt được với nguồn lực và công nghệ hiện tại. Đây là mục tiêu cho sự tăng trưởng trong tương lai.</p>
+    </section>
+
+    <section id="concepts">
+        <h2>4. 💡 Các Khái niệm Kinh tế Cốt lõi</h2>
+        <ul>
+            <li><strong>Sự khan hiếm (Scarcity):</strong> Được thể hiện bằng các điểm "không thể đạt được". Chúng ta không thể có tất cả mọi thứ.</li>
+            <li><strong>Sự đánh đổi (Trade-offs):</strong> Được thể hiện bằng độ dốc âm của đường cong. Muốn có thêm cái này, phải từ bỏ cái kia.</li>
+            <li><strong>Chi phí cơ hội (Opportunity Cost):</strong> Là giá trị của lựa chọn tốt nhất bị bỏ lỡ. Để tính chi phí cơ hội của việc sản xuất thêm hàng X, ta xem xét phải hy sinh bao nhiêu hàng Y. Công thức: <code>Chi phí cơ hội của X = |ΔY / ΔX|</code></li>
+        </ul>
+    </section>
+
+    <section id="shape">
+        <h2>5. 📏 Hình dạng của Đường PPF</h2>
+        <h3>Trường hợp 1: Đường cong Lõm (Bowed-out) - Phổ biến nhất</h3>
+        <canvas id="bowedPpfChart" width="400" height="250"></canvas>
+        <script>
+            const bowedCtx = document.getElementById('bowedPpfChart').getContext('2d');
+            const bowedPpfData = [];
+            for (let i = 0; i <= 100; i++) {
+                bowedPpfData.push({ x: i, y: 100 * Math.sqrt(1 - (i/100)**2) });
+            }
+            new Chart(bowedCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PPF Cong lõm',
+                        data: bowedPpfData,
+                        borderColor: '#e67e22',
+                        backgroundColor: 'rgba(230, 126, 34, 0.1)',
+                        showLine: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Hàng hóa B' }},
+                        y: { title: { display: true, text: 'Hàng hóa A' }}
+                    },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        </script>
+        <p><strong>Ý nghĩa:</strong> Phản ánh <strong>Quy luật chi phí cơ hội tăng dần</strong>. Khi bạn chuyển nguồn lực từ sản xuất mặt hàng này sang mặt hàng khác, chi phí cơ hội sẽ ngày càng tăng. Điều này là do các nguồn lực không thể thay thế hoàn hảo cho nhau.</p>
+
+        <h3>Trường hợp 2: Đường thẳng (Linear)</h3>
+        <canvas id="linearPpfChart" width="400" height="250"></canvas>
+        <script>
+            const linearCtx = document.getElementById('linearPpfChart').getContext('2d');
+            new Chart(linearCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PPF Đường thẳng',
+                        data: [{x: 0, y: 100}, {x: 100, y: 0}],
+                        borderColor: 'green',
+                        backgroundColor: 'rgba(0, 255, 0, 0.1)',
+                        showLine: true,
+                        tension: 0 // This makes the line straight
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Hàng hóa B' }},
+                        y: { title: { display: true, text: 'Hàng hóa A' }}
+                    },
+                    plugins: {
+                        legend: { display: false }
+                    }
+                }
+            });
+        </script>
+        <p><strong>Ý nghĩa:</strong> Phản ánh <strong>Chi phí cơ hội không đổi</strong>. Xảy ra khi các nguồn lực có thể thay thế hoàn hảo cho nhau (ví dụ: sản xuất hai loại pizza có kích thước khác nhau).</p>
+    </section>
+
+    <section id="growth">
+        <h2>6. 📈 Tăng trưởng Kinh tế (Sự dịch chuyển)</h2>
+        <canvas id="growthPpfChart" width="400" height="250"></canvas>
+        <script>
+            const growthCtx = document.getElementById('growthPpfChart').getContext('2d');
+            const originalPpfData = [];
+            for (let i = 0; i <= 100; i++) {
+                originalPpfData.push({ x: i, y: 100 * Math.sqrt(1 - (i/100)**2) });
+            }
+            const growthPpfData = [];
+            for (let i = 0; i <= 120; i++) {
+                growthPpfData.push({ x: i, y: 120 * Math.sqrt(1 - (i/120)**2) });
+            }
+            new Chart(growthCtx, {
+                type: 'scatter',
+                data: {
+                    datasets: [{
+                        label: 'PPF Gốc',
+                        data: originalPpfData,
+                        borderColor: 'blue',
+                        backgroundColor: 'rgba(0, 0, 255, 0.1)',
+                        showLine: true,
+                        tension: 0.4
+                    }, {
+                        label: 'PPF Tăng trưởng',
+                        data: growthPpfData,
+                        borderColor: 'purple',
+                        backgroundColor: 'rgba(128, 0, 128, 0.1)',
+                        showLine: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    scales: {
+                        x: { title: { display: true, text: 'Hàng hóa B' }},
+                        y: { title: { display: true, text: 'Hàng hóa A' }}
+                    }
+                }
+            });
+        </script>
+        <h3>Dịch chuyển ra ngoài (Tăng trưởng)</h3>
+        <p><strong>Nguyên nhân:</strong> Tiến bộ công nghệ, tăng lực lượng lao động, tìm thấy tài nguyên mới. Các điểm trước đây không thể đạt được nay đã có thể.</p>
+
+        <h3>Dịch chuyển vào trong (Suy thoái)</h3>
+        <p><strong>Nguyên nhân:</strong> Thiên tai, chiến tranh, mất mát nguồn lực làm giảm khả năng sản xuất.</p>
+
+        <h3>Dịch chuyển không đối xứng</h3>
+        <p>Xảy ra khi chỉ có một ngành được hưởng lợi từ tiến bộ công nghệ, khiến đường PPF chỉ mở rộng về một phía.</p>
+    </section>
+
+    <section id="quiz">
+        <h2>7. 🎓 Vận dụng & Câu hỏi trắc nghiệm</h2>
+        <div class="quiz-container">
+            <div class="quiz-question">
+                <p><strong>Câu 1: Một điểm nằm bên trong đường PPF có nghĩa là gì?</strong></p>
+                <div class="quiz-answers" id="q1_answers">
+                    <label><input type="radio" name="q1" value="A"> (A) Một kết hợp sản xuất hiệu quả.</label>
+                    <label><input type="radio" name="q1" value="B"> (B) Một kết hợp sản xuất không thể đạt được với nguồn lực hiện tại.</label>
+                    <label><input type="radio" name="q1" value="C"> (C) Một kết hợp sản xuất không hiệu quả, có sự lãng phí nguồn lực.</label>
+                    <label><input type="radio" name="q1" value="D"> (D) Nền kinh tế đang trải qua tăng trưởng.</label>
+                </div>
+                <button onclick="checkAnswer(1, 'C')">Kiểm tra</button>
+                <div id="result1" class="quiz-result" style="display: none;"></div>
+                <div id="explanation1" style="display: none;"><strong>Đáp án đúng: (C)</strong> Giải thích: Nằm bên trong có nghĩa là nền kinh tế chưa sử dụng hết tiềm năng của mình (ví dụ: thất nghiệp, nhà máy không hoạt động).</div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>Câu 2: Yếu tố nào sau đây sẽ làm cho toàn bộ đường PPF dịch chuyển ra ngoài?</strong></p>
+                <div class="quiz-answers" id="q2_answers">
+                    <label><input type="radio" name="q2" value="A"> (A) Sự gia tăng tỷ lệ thất nghiệp.</label>
+                    <label><input type="radio" name="q2" value="B"> (B) Một tiến bộ công nghệ giúp sản xuất cả hai loại hàng hóa hiệu quả hơn.</label>
+                    <label><input type="radio" name="q2" value="C"> (C) Quyết định sản xuất nhiều hàng hóa A hơn và ít hàng hóa B hơn.</label>
+                    <label><input type="radio" name="q2" value="D"> (D) Một thảm họa thiên nhiên phá hủy các nhà máy và đất đai.</label>
+                </div>
+                <button onclick="checkAnswer(2, 'B')">Kiểm tra</button>
+                <div id="result2" class="quiz-result" style="display: none;"></div>
+                <div id="explanation2" style="display: none;"><strong>Đáp án đúng: (B)</strong> Giải thích: Công nghệ mới cho phép sản xuất nhiều hàng hóa hơn với cùng một lượng nguồn lực, mở rộng giới hạn khả năng sản xuất.</div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>Câu 3: Hình dạng lõm ra ngoài (bowed-out) đặc trưng của đường PPF thể hiện điều gì?</strong></p>
+                <div class="quiz-answers" id="q3_answers">
+                    <label><input type="radio" name="q3" value="A"> (A) Quy luật chi phí cơ hội tăng dần.</label>
+                    <label><input type="radio" name="q3" value="B"> (B) Chi phí cơ hội không đổi.</label>
+                    <label><input type="radio" name="q3" value="C"> (C) Nguồn lực có thể thay thế hoàn hảo cho nhau.</label>
+                    <label><input type="radio" name="q3" value="D"> (D) Tăng trưởng kinh tế.</label>
+                </div>
+                <button onclick="checkAnswer(3, 'A')">Kiểm tra</button>
+                <div id="result3" class="quiz-result" style="display: none;"></div>
+                <div id="explanation3" style="display: none;"><strong>Đáp án đúng: (A)</strong> Giải thích: Hình dạng lõm cho thấy rằng khi bạn càng sản xuất nhiều một mặt hàng, chi phí cơ hội (lượng hàng hóa kia phải hy sinh) cho mỗi đơn vị bổ sung càng tăng lên.</div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>Câu 4 (Câu hỏi dạng nối): Hãy nối khái niệm sau với định nghĩa đúng: "Giá trị của lựa chọn tốt nhất bị bỏ lỡ khi đưa ra một quyết định."</strong></p>
+                <div class="quiz-answers" id="q4_answers">
+                    <label><input type="radio" name="q4" value="A"> (A) Sự khan hiếm (Scarcity)</label>
+                    <label><input type="radio" name="q4" value="B"> (B) Chi phí cơ hội (Opportunity Cost)</label>
+                    <label><input type="radio" name="q4" value="C"> (C) Hiệu quả sản xuất (Productive Efficiency)</label>
+                    <label><input type="radio" name="q4" value="D"> (D) Điểm không thể đạt được (Unattainable Point)</label>
+                </div>
+                <button onclick="checkAnswer(4, 'B')">Kiểm tra</button>
+                <div id="result4" class="quiz-result" style="display: none;"></div>
+                <div id="explanation4" style="display: none;"><strong>Đáp án đúng: (B)</strong> Giải thích: Đây chính xác là định nghĩa của chi phí cơ hội - cái mà bạn phải 'hy sinh' để có được thứ bạn đã chọn.</div>
+            </div>
+            <div class="quiz-question">
+                <p><strong>Câu 5: Nếu một nền kinh tế đang hoạt động tại một điểm trên đường PPF, điều gì sẽ xảy ra nếu họ muốn sản xuất thêm một đơn vị hàng hóa X (trục hoành)?</strong></p>
+                <div class="quiz-answers" id="q5_answers">
+                    <label><input type="radio" name="q5" value="A"> (A) Họ có thể sản xuất thêm hàng X mà không ảnh hưởng đến hàng Y.</label>
+                    <label><input type="radio" name="q5" value="B"> (B) Họ phải sản xuất ít đi một lượng hàng hóa Y.</label>
+                    <label><input type="radio" name="q5" value="C"> (C) Họ cũng sẽ tự động sản xuất thêm hàng hóa Y.</label>
+                    <label><input type="radio" name="q5" value="D"> (D) Đường PPF sẽ dịch chuyển vào trong.</label>
+                </div>
+                <button onclick="checkAnswer(5, 'B')">Kiểm tra</button>
+                <div id="result5" class="quiz-result" style="display: none;"></div>
+                <div id="explanation5" style="display: none;"><strong>Đáp án đúng: (B)</strong> Giải thích: Vì tất cả các nguồn lực đã được sử dụng hiệu quả (nằm 'trên' đường), cách duy nhất để có thêm X là chuyển nguồn lực từ Y sang, chấp nhận một chi phí cơ hội.</div>
+            </div>
+        </div>
+        <h3>Tóm tắt: Ý chính cần nhớ</h3>
+        <ul>
+            <li>PPF minh họa sự <strong>khan hiếm</strong>, <strong>đánh đổi</strong>, và <strong>chi phí cơ hội</strong>.</li>
+            <li>Điểm <strong>trên</strong> đường cong là hiệu quả.</li>
+            <li>Điểm <strong>trong</strong> đường cong là không hiệu quả.</li>
+            <li>Điểm <strong>ngoài</strong> đường cong là không thể đạt được (hiện tại).</li>
+            <li><strong>Tăng trưởng kinh tế</strong> sẽ dịch chuyển đường PPF ra ngoài.</li>
+        </ul>
+    </section>
+
+    <script>
+        function checkAnswer(questionNumber, correctAnswer) {
+            const selectedAnswer = document.querySelector(`input[name="q${questionNumber}"]:checked`);
+            const resultEl = document.getElementById(`result${questionNumber}`);
+            const explanationEl = document.getElementById(`explanation${questionNumber}`);
+
+            if (!selectedAnswer) {
+                resultEl.textContent = 'Vui lòng chọn một đáp án!';
+                resultEl.style.color = 'orange';
+                resultEl.style.display = 'block';
+                explanationEl.style.display = 'none';
+                return;
+            }
+
+            if (selectedAnswer.value === correctAnswer) {
+                resultEl.textContent = '✅ Chính xác!';
+                resultEl.style.color = 'green';
+            } else {
+                resultEl.textContent = '❌ Không chính xác.';
+                resultEl.style.color = 'red';
+            }
+
+            resultEl.style.display = 'block';
+            explanationEl.style.display = 'block';
+        }
+    </script>
+</body>
+</html>
